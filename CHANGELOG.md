@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/compliance-framework/plugin-intruder/compare/v0.2.3...v0.2.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update security fixes (gomod) [security] ([#38](https://github.com/compliance-framework/plugin-intruder/issues/38)) ([2421a53](https://github.com/compliance-framework/plugin-intruder/commit/2421a535bfd00bab86f4c354113244f02c93e12b))
+
 ## [0.2.3](https://github.com/compliance-framework/plugin-intruder/compare/v0.2.2...v0.2.3) (2026-12-02)
 
 
