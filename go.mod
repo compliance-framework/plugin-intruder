@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/compliance-framework/agent v0.10.0
-	github.com/go-viper/mapstructure/v2 v2.5.0
+	github.com/go-viper/mapstructure/v2 v2.6.0
 	github.com/hashicorp/go-hclog v1.6.3
 	github.com/hashicorp/go-plugin v1.8.0
 	google.golang.org/protobuf v1.36.12
