@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net/url"
 	"slices"
 	"strconv"
 	"sync"
@@ -29,12 +30,25 @@ type IntruderPlugin struct {
 
 type PluginConfig struct {
 	Token   string `mapstructure:"token"`
-	BaseUrl string `mapstructure:"baseUrl"`
+	BaseURL string `mapstructure:"base_url"`
+	// OlderBaseURL is the name that base_url had first. It still works.
+	OlderBaseURL string `mapstructure:"baseUrl"`
 }
 
 func (c *PluginConfig) Validate() error {
 	if c.Token == "" {
 		return errors.New("token is required")
+	}
+	if c.BaseURL == "" {
+		c.BaseURL = c.OlderBaseURL
+	}
+	if c.BaseURL == "" {
+		return nil
+	}
+	address, err := url.Parse(c.BaseURL)
+	if err != nil || address.Scheme != "http" && address.Scheme != "https" || address.Host == "" ||
+		address.User != nil || address.RawQuery != "" || address.Fragment != "" {
+		return errors.New("base_url must be an absolute http or https address without a user, a query or a fragment")
 	}
 
 	return nil
@@ -106,14 +120,13 @@ func getIssueHash(issueTitle string) string {
 }
 
 func (l *IntruderPlugin) Eval(req *proto.EvalRequest, apiHelper runner.ApiHelper) (*proto.EvalResponse, error) {
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	ctx := context.Background()
 
 	if l.config == nil {
 		return nil, errors.New("plugin is not configured")
 	}
 
-	client, err := intruder.NewClient(l.config.BaseUrl, l.Logger, l.config.Token)
+	client, err := intruder.NewClient(l.config.BaseURL, l.Logger, l.config.Token)
 	if err != nil {
 		l.Logger.Error("Error creating Intruder client", "error", err)
 		return nil, err
@@ -131,36 +144,20 @@ func (l *IntruderPlugin) Eval(req *proto.EvalRequest, apiHelper runner.ApiHelper
 		return &proto.EvalResponse{Status: proto.ExecutionStatus_SUCCESS}, nil
 	}
 
-	errCh := make(chan error, 1)
+	// A target that fails doesn't keep the others from being evaluated. The run ends with the errors of all.
+	errs := make([]error, len(targets))
 	var wg sync.WaitGroup
-
-	for i := range targets {
-		target := targets[i]
-		wg.Add(1)
-
-		go func(target intruder.Target) {
-			defer wg.Done()
-
-			if ctx.Err() != nil {
-				return
-			}
-
+	for i, target := range targets {
+		wg.Go(func() {
 			if err := l.processTarget(ctx, target, req, apiHelper); err != nil {
-				select {
-				case errCh <- err:
-					cancel()
-				default:
-				}
+				errs[i] = fmt.Errorf("target %s: %w", target.Address, err)
 			}
-		}(target)
+		})
 	}
-
 	wg.Wait()
 
-	select {
-	case err := <-errCh:
+	if err := errors.Join(errs...); err != nil {
 		return &proto.EvalResponse{Status: proto.ExecutionStatus_FAILURE}, err
-	default:
 	}
 
 	return &proto.EvalResponse{
@@ -169,20 +166,16 @@ func (l *IntruderPlugin) Eval(req *proto.EvalRequest, apiHelper runner.ApiHelper
 }
 
 func (l *IntruderPlugin) processTarget(ctx context.Context, target intruder.Target, req *proto.EvalRequest, apiHelper runner.ApiHelper) error {
-	select {
-	case <-ctx.Done():
-		return nil
-	default:
-	}
 	l.Logger.Trace("Processing target", "target", target.Address)
 	fixedOccurrences, err := l.intruderClient.FetchFixedOccurrencesForTarget(target.Address)
 	if err != nil {
 		l.Logger.Error("Unable to fetch fixed occurrences for target", "target", target.Address, "error", err)
-		return err
+		return fmt.Errorf("fetching the fixed occurrences: %w", err)
 	}
 
-	issues, err := l.intruderClient.FetchIssuesForTarget(target.Address)
-	if err != nil {
+	issues, unread := l.intruderClient.FetchIssuesForTarget(target.Address)
+	if issues == nil && unread != nil {
+		err := fmt.Errorf("fetching the issues: %w", unread)
 		l.Logger.Error("Unable to fetch issues for target", "target", target.Address, "error", err)
 		return err
 	}
@@ -192,7 +185,12 @@ func (l *IntruderPlugin) processTarget(ctx context.Context, target intruder.Targ
 		fixed []intruder.FixedOccurrence
 	})
 
+	// Of these nobody knows whether they are outstanding. What was fixed of them would look as if all of it was.
+	unknown := map[string]bool{}
 	for _, issue := range issues {
+		if issue.Unread {
+			unknown[issue.Title] = true
+		}
 		group := collatedIssues[issue.Title]
 		group.issue = issue
 		collatedIssues[issue.Title] = group
@@ -204,11 +202,9 @@ func (l *IntruderPlugin) processTarget(ctx context.Context, target intruder.Targ
 		collatedIssues[fixedOccurrence.Title] = group
 	}
 
-	for _, issue := range collatedIssues {
-		select {
-		case <-ctx.Done():
-			return nil
-		default:
+	for title, issue := range collatedIssues {
+		if unknown[title] {
+			continue
 		}
 
 		outstandingIssue := issue.issue
@@ -239,11 +235,11 @@ func (l *IntruderPlugin) processTarget(ctx context.Context, target intruder.Targ
 
 		if err := apiHelper.CreateEvidence(ctx, evidences); err != nil {
 			l.Logger.Error("Error creating evidence", "target", issueResult.Target.Address, "error", err)
-			return err
+			return errors.Join(unread, err)
 		}
 	}
 
-	return nil
+	return unread
 }
 
 func (l *IntruderPlugin) EvalPolicies(ctx context.Context, data *IssueResult, req *proto.EvalRequest) ([]*proto.Evidence, error) {

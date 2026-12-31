@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: server-error, description: "Intruder fails at the issues" }
+extends: baseline
+faults:
+  - { kind: server-error, op: issues_list, status: 503 }

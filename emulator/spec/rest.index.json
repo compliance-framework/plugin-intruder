@@ -1,0 +1,6 @@
+{ "format": "openapi", "operations": [
+  {"id":"issues_list","method":"GET","path":"/v1/issues/"}
+  ,{"id":"issues_occurrences_list","method":"GET","path":"/v1/issues/{issue_id}/occurrences/"}
+  ,{"id":"occurrences_fixed_list","method":"GET","path":"/v1/occurrences/fixed/"}
+  ,{"id":"targets_list","method":"GET","path":"/v1/targets/"}
+] }

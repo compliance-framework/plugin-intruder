@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  targets_list:
+    expect: { resource: target }
+    paginate: { pageSize: 2, repeat: 5, resource: target }
+  issues_list:
+    expect: { resource: issue }
+    paginate: { pageSize: 2, repeat: 5, resource: issue }
+  issues_occurrences_list:
+    params: { issue_id: 101 }
+    notFound: { issue_id: 999 }
+    expect: { resource: occurrence, parent: TLS certificate expires soon }
+    paginate: { pageSize: 2, repeat: 5, resource: occurrence }
+  occurrences_fixed_list:
+    expect: { resource: fixed_occurrence }
+    paginate: { pageSize: 2, repeat: 5, resource: fixed_occurrence }

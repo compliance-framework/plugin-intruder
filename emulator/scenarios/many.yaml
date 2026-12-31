@@ -1,0 +1,965 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: many, description: "Every list has more than one page, and the last page matters" }
+extends: baseline
+state:
+  target:
+    - repeat: 30
+      object:
+        id: { $id: "more-{{n}}" }
+        address: "host-{{n}}.example.com"
+        display_address: "host-{{n}}.example.com"
+        ip_address: 192.0.2.11
+        hostnames: []
+        has_api_schemas: false
+        has_authentications: false
+        last_scanned: "2026-01-14T03:00:00Z"
+        license_type: infrastructure
+        waf_provider: null
+        waf_interference: null
+        tags: []
+        target_status: live
+        target_type: external
+  issue:
+    - object:
+        id: 301
+        severity: medium
+        title: Port 8001 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/301/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 302
+        severity: medium
+        title: Port 8002 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/302/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 303
+        severity: medium
+        title: Port 8003 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/303/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 304
+        severity: medium
+        title: Port 8004 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/304/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 305
+        severity: medium
+        title: Port 8005 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/305/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 306
+        severity: medium
+        title: Port 8006 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/306/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 307
+        severity: medium
+        title: Port 8007 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/307/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 308
+        severity: medium
+        title: Port 8008 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/308/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 309
+        severity: medium
+        title: Port 8009 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/309/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 310
+        severity: medium
+        title: Port 8010 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/310/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 311
+        severity: medium
+        title: Port 8011 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/311/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 312
+        severity: medium
+        title: Port 8012 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/312/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 313
+        severity: medium
+        title: Port 8013 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/313/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 314
+        severity: medium
+        title: Port 8014 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/314/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 315
+        severity: medium
+        title: Port 8015 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/315/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 316
+        severity: medium
+        title: Port 8016 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/316/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 317
+        severity: medium
+        title: Port 8017 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/317/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 318
+        severity: medium
+        title: Port 8018 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/318/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 319
+        severity: medium
+        title: Port 8019 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/319/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 320
+        severity: medium
+        title: Port 8020 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/320/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 321
+        severity: medium
+        title: Port 8021 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/321/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 322
+        severity: medium
+        title: Port 8022 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/322/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 323
+        severity: medium
+        title: Port 8023 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/323/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 324
+        severity: medium
+        title: Port 8024 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/324/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 325
+        severity: medium
+        title: Port 8025 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/325/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 326
+        severity: medium
+        title: Port 8026 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/326/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 327
+        severity: medium
+        title: Port 8027 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/327/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 328
+        severity: medium
+        title: Port 8028 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/328/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 329
+        severity: medium
+        title: Port 8029 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/329/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    - object:
+        id: 330
+        severity: medium
+        title: Port 8030 is open
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/330/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+  occurrence:
+    - parent: Port 8001 is open
+      object:
+        id: 3001
+        occurrence_id: 3001
+        target: app.example.com
+        display_address: app.example.com
+        port: 8001
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8002 is open
+      object:
+        id: 3002
+        occurrence_id: 3002
+        target: app.example.com
+        display_address: app.example.com
+        port: 8002
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8003 is open
+      object:
+        id: 3003
+        occurrence_id: 3003
+        target: app.example.com
+        display_address: app.example.com
+        port: 8003
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8004 is open
+      object:
+        id: 3004
+        occurrence_id: 3004
+        target: app.example.com
+        display_address: app.example.com
+        port: 8004
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8005 is open
+      object:
+        id: 3005
+        occurrence_id: 3005
+        target: app.example.com
+        display_address: app.example.com
+        port: 8005
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8006 is open
+      object:
+        id: 3006
+        occurrence_id: 3006
+        target: app.example.com
+        display_address: app.example.com
+        port: 8006
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8007 is open
+      object:
+        id: 3007
+        occurrence_id: 3007
+        target: app.example.com
+        display_address: app.example.com
+        port: 8007
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8008 is open
+      object:
+        id: 3008
+        occurrence_id: 3008
+        target: app.example.com
+        display_address: app.example.com
+        port: 8008
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8009 is open
+      object:
+        id: 3009
+        occurrence_id: 3009
+        target: app.example.com
+        display_address: app.example.com
+        port: 8009
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8010 is open
+      object:
+        id: 3010
+        occurrence_id: 3010
+        target: app.example.com
+        display_address: app.example.com
+        port: 8010
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8011 is open
+      object:
+        id: 3011
+        occurrence_id: 3011
+        target: app.example.com
+        display_address: app.example.com
+        port: 8011
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8012 is open
+      object:
+        id: 3012
+        occurrence_id: 3012
+        target: app.example.com
+        display_address: app.example.com
+        port: 8012
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8013 is open
+      object:
+        id: 3013
+        occurrence_id: 3013
+        target: app.example.com
+        display_address: app.example.com
+        port: 8013
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8014 is open
+      object:
+        id: 3014
+        occurrence_id: 3014
+        target: app.example.com
+        display_address: app.example.com
+        port: 8014
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8015 is open
+      object:
+        id: 3015
+        occurrence_id: 3015
+        target: app.example.com
+        display_address: app.example.com
+        port: 8015
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8016 is open
+      object:
+        id: 3016
+        occurrence_id: 3016
+        target: app.example.com
+        display_address: app.example.com
+        port: 8016
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8017 is open
+      object:
+        id: 3017
+        occurrence_id: 3017
+        target: app.example.com
+        display_address: app.example.com
+        port: 8017
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8018 is open
+      object:
+        id: 3018
+        occurrence_id: 3018
+        target: app.example.com
+        display_address: app.example.com
+        port: 8018
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8019 is open
+      object:
+        id: 3019
+        occurrence_id: 3019
+        target: app.example.com
+        display_address: app.example.com
+        port: 8019
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8020 is open
+      object:
+        id: 3020
+        occurrence_id: 3020
+        target: app.example.com
+        display_address: app.example.com
+        port: 8020
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8021 is open
+      object:
+        id: 3021
+        occurrence_id: 3021
+        target: app.example.com
+        display_address: app.example.com
+        port: 8021
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8022 is open
+      object:
+        id: 3022
+        occurrence_id: 3022
+        target: app.example.com
+        display_address: app.example.com
+        port: 8022
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8023 is open
+      object:
+        id: 3023
+        occurrence_id: 3023
+        target: app.example.com
+        display_address: app.example.com
+        port: 8023
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8024 is open
+      object:
+        id: 3024
+        occurrence_id: 3024
+        target: app.example.com
+        display_address: app.example.com
+        port: 8024
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8025 is open
+      object:
+        id: 3025
+        occurrence_id: 3025
+        target: app.example.com
+        display_address: app.example.com
+        port: 8025
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8026 is open
+      object:
+        id: 3026
+        occurrence_id: 3026
+        target: app.example.com
+        display_address: app.example.com
+        port: 8026
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8027 is open
+      object:
+        id: 3027
+        occurrence_id: 3027
+        target: app.example.com
+        display_address: app.example.com
+        port: 8027
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8028 is open
+      object:
+        id: 3028
+        occurrence_id: 3028
+        target: app.example.com
+        display_address: app.example.com
+        port: 8028
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8029 is open
+      object:
+        id: 3029
+        occurrence_id: 3029
+        target: app.example.com
+        display_address: app.example.com
+        port: 8029
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Port 8030 is open
+      object:
+        id: 3030
+        occurrence_id: 3030
+        target: app.example.com
+        display_address: app.example.com
+        port: 8030
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: TLS certificate expires soon
+      repeat: 30
+      object:
+        id: { $id: "many-row-{{n}}" }
+        occurrence_id: { $id: "many-{{n}}" }
+        target: app.example.com
+        display_address: app.example.com
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+  fixed_occurrence:
+    - repeat: 30
+      object:
+        id: { $id: "many-fixed-row-{{n}}" }
+        occurrence_id: { $id: "many-fixed-{{n}}" }
+        display_address: www.example.com
+        affected_host: www.example.com
+        affected_port: 443
+        cvss_score: 5.3
+        title: TLS certificate expires soon
+        description: The certificate will soon be out of date
+        remediation: Renew the certificate
+        due_date: null
+        exploit_likelihood: unlikely
+        extra_info: null
+        first_seen_at: "2026-01-02T03:10:00Z"
+        host_state: up
+        remediated_at: "2026-01-10T03:10:00.654321Z"
+        severity: medium
+        tags: []
+        target_last_scanned_at: "2026-01-14T03:00:00Z"

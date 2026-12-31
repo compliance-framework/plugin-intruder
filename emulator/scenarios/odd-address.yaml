@@ -1,0 +1,41 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: odd-address, description: "The address of a target has characters that mean something in a query" }
+extends: baseline
+state:
+  target:
+    - object:
+        id: 77
+        address: "https://shop.example.com/?a=1&target_addresses=x#top"
+        display_address: shop
+        ip_address: 192.0.2.11
+        hostnames: []
+        has_api_schemas: false
+        has_authentications: false
+        last_scanned: "2026-01-14T03:00:00Z"
+        license_type: infrastructure
+        waf_provider: null
+        waf_interference: null
+        tags: []
+        target_status: live
+        target_type: external
+  occurrence:
+    - parent: TLS certificate expires soon
+      object:
+        id: 1077
+        occurrence_id: 1077
+        target: "https://shop.example.com/?a=1&target_addresses=x#top"
+        display_address: shop
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
