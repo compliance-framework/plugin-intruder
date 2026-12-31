@@ -3,3 +3,6 @@ lisa-design:
 - The API description in emulator/spec is our own and under MIT, because the vendor publishes none and the harness commits only permissive licences.
 - An issue whose occurrences cannot be read is left out and the run ends with an error, so that the policy cannot pass it.
 - Intruder's 400 is left out of the description: it has another form than the other refusals.
+
+lisa-selfreview:
+GO-MOD-001 (integration/go.mod, intended) and CORE-SIZE-001 (label size-exception). Nothing else open.
