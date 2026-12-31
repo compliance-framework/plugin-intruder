@@ -29,7 +29,8 @@ go -C emulator tool harness policy test --repo "$PWD/../plugin-intruder-policies
 
 Intruder publishes a reference on web pages, and no specification with a version or a licence. So `spec/rest.json` was written
 for this plugin from [the reference](https://developers.intruder.io/reference) and the guides beside it, as they were on
-2026-12-31. It is not a publication of Intruder. It has the four lists that the plugin reads, and only the filters that the
+2026-12-31. It is not a publication of Intruder. It is under
+AGPL-3.0, as this repo is: see `spec/NOTICE`. It has the four lists that the plugin reads, and only the filters that the
 plugin uses or could need next: `snoozed` on the occurrences is one that it does not send today. A call with another filter fails
 the tests, although Intruder may have it. Add it to the description and to the handler then.
 

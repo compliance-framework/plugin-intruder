@@ -11,13 +11,13 @@ specs:
       sha256: dae635442b1d262fc2a0e216c65579a1bc4edddd9cdc2c4d2249ddcc2aac5d85
       bytes: 22750
     licence:
-      spdx: MIT
+      spdx: AGPL-3.0-only
       source: https://github.com/compliance-framework/plugin-intruder
-      attribution: ""
+      attribution: 'A part of plugins/plugin-intruder/contract/intruder.json, version 2026-12-31, under AGPL-3.0-only, whose text is in spec/rest.licence.txt. It was changed: only what the emulator needs was taken.'
       text:
         file: plugins/plugin-intruder/contract/LICENSE.txt
         path: spec/rest.licence.txt
-        sha256: 29005a024cc8e7f397d1a0bfc42b017a1ca29ff50050f2cb1f7a0f3b9f6540b6
+        sha256: 5c62d7799cf61ac53b5c70b500953c5dbe80dc8e99261c16935c97bc603fa7e1
     vendored: true
     subset:
       path: spec/rest.json

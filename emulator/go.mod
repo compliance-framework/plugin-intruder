@@ -4,7 +4,7 @@ go 1.26.1
 
 toolchain go1.27.5
 
-require github.com/compliance-framework/ccf-plugin-harness v0.3.0
+require github.com/compliance-framework/ccf-plugin-harness v0.4.0
 
 require (
 	github.com/agnivade/levenshtein v1.2.2 // indirect
