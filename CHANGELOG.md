@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/compliance-framework/plugin-intruder/compare/v0.2.3...v0.3.0) (2026-12-31)
+
+
+### Features
+
+* emulate Intruder's API, and report what could not be read ([#42](https://github.com/compliance-framework/plugin-intruder/issues/42)) ([1923455](https://github.com/compliance-framework/plugin-intruder/commit/1923455f79d74de60e0c50627282b2e08cc7a08c))
+
+
+### Bug Fixes
+
+* **deps:** bump agent to v0.10.0 ([#40](https://github.com/compliance-framework/plugin-intruder/issues/40)) ([0d98f5c](https://github.com/compliance-framework/plugin-intruder/commit/0d98f5c1d8b8130b094daef86e02a4a9f3a2a325))
+* **deps:** update module github.com/go-viper/mapstructure/v2 to v2.6.0 ([#41](https://github.com/compliance-framework/plugin-intruder/issues/41)) ([c62687c](https://github.com/compliance-framework/plugin-intruder/commit/c62687c8b27017ded7045113382b6aab9e9f70d2))
+* **deps:** update security fixes (gomod) [security] ([#38](https://github.com/compliance-framework/plugin-intruder/issues/38)) ([2421a53](https://github.com/compliance-framework/plugin-intruder/commit/2421a535bfd00bab86f4c354113244f02c93e12b))
+
 ## [0.2.3](https://github.com/compliance-framework/plugin-intruder/compare/v0.2.2...v0.2.3) (2026-12-02)
 
 
