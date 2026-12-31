@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: occurrences-fail, description: "The occurrences of one issue cannot be read" }
+extends: baseline
+faults:
+  - { kind: status, op: issues_occurrences_list, status: 403, where: { issue_id: 101 } }

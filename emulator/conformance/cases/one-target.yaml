@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  targets_list:
+    params: { target_status: live }
+    expect: { resource: target, where: { target_status: live } }
+  issues_list:
+    params: { target_addresses: app.example.com }
+    expect: { resource: issue, where: { id: 101 } }
+  issues_occurrences_list:
+    params: { issue_id: 101, target_addresses: www.example.com }
+    expect: { resource: occurrence, empty: true }
+  occurrences_fixed_list:
+    params: { target_addresses: www.example.com }
+    expect: { resource: fixed_occurrence, where: { affected_host: www.example.com } }

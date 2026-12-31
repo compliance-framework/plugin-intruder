@@ -1,0 +1,9 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: ConformanceCases
+operations:
+  issues_list:
+    params: { snoozed: false }
+    expect: { resource: issue, where: { severity: medium } }
+  issues_occurrences_list:
+    params: { issue_id: 102, snoozed: false }
+    expect: { resource: occurrence, empty: true }

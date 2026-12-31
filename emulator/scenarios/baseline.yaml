@@ -1,0 +1,247 @@
+# What the emulator holds when it starts, in the form that Intruder's API has it. It is made up: nothing here comes from a
+# real account. www.example.com has only what was fixed or snoozed, so the policy passes for it. app.example.com has an issue.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: baseline, description: "One target without outstanding issues, one with an issue, and some that are not live" }
+clock: "2026-01-15T12:00:00Z"
+state:
+  target:
+    - object:
+        id: 11
+        address: www.example.com
+        display_address: www.example.com
+        ip_address: 192.0.2.11
+        hostnames: []
+        has_api_schemas: false
+        has_authentications: false
+        last_scanned: "2026-01-14T03:00:00Z"
+        license_type: infrastructure
+        waf_provider: null
+        waf_interference: null
+        tags: []
+        target_status: live
+        target_type: external
+    - object:
+        id: 12
+        address: app.example.com
+        display_address: app.example.com
+        ip_address: 192.0.2.12
+        hostnames: []
+        has_api_schemas: false
+        has_authentications: false
+        last_scanned: "2026-01-14T03:00:00Z"
+        license_type: infrastructure
+        waf_provider: null
+        waf_interference: null
+        tags: []
+        target_status: live
+        target_type: external
+    - repeat: 2
+      object:
+        id: { $id: "target-{{n}}" }
+        address: "old-{{n}}.example.com"
+        display_address: "old-{{n}}.example.com"
+        ip_address: 192.0.2.11
+        hostnames: []
+        has_api_schemas: false
+        has_authentications: false
+        last_scanned: "2026-01-14T03:00:00Z"
+        license_type: infrastructure
+        waf_provider: null
+        waf_interference: null
+        tags: []
+        target_status: unresponsive
+        target_type: external
+  issue:
+    - object:
+        id: 101
+        severity: medium
+        title: TLS certificate expires soon
+        description: The certificate will soon be out of date
+        remediation: Renew the certificate
+        occurrences: https://api.intruder.io/v1/issues/101/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    # Its only occurrence is snoozed.
+    - object:
+        id: 102
+        severity: low
+        title: Server version is shown
+        description: The certificate will soon be out of date
+        remediation: Renew the certificate
+        occurrences: "https://api.intruder.io/v1/issues/102/occurrences/"
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+    # Of targets that are not live.
+    - repeat: 2
+      object:
+        id: { $id: "issue-{{n}}" }
+        severity: medium
+        title: "Open port {{n}}"
+        description: A port is open that nobody needs
+        remediation: Close the port
+        occurrences: https://api.intruder.io/v1/issues/101/occurrences/
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00Z"
+        vulnerability_category: null
+  occurrence:
+    - parent: TLS certificate expires soon
+      object:
+        id: 1001
+        occurrence_id: 1001
+        target: app.example.com
+        display_address: app.example.com
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Server version is shown
+      object:
+        id: 1002
+        occurrence_id: 1002
+        target: www.example.com
+        display_address: www.example.com
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: true
+        snooze_reason: ACCEPT_RISK
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: TLS certificate expires soon
+      repeat: 2
+      object:
+        id: { $id: "row-{{n}}" }
+        occurrence_id: { $id: "occurrence-{{n}}" }
+        target: app.example.com
+        display_address: app.example.com
+        port: 8443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Open port 1
+      object:
+        id: 1011
+        occurrence_id: 1011
+        target: old-1.example.com
+        display_address: old-1.example.com
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+    - parent: Open port 2
+      object:
+        id: 1012
+        occurrence_id: 1012
+        target: old-2.example.com
+        display_address: old-2.example.com
+        port: 443
+        protocol: tcp
+        extra_info: null
+        age: 13 days
+        snoozed: false
+        snooze_reason: null
+        snooze_until: null
+        snooze_details: null
+        exploit_likelihood: unlikely
+        cvss_score: 5.3
+        first_seen_at: "2026-01-02T03:10:00.123456Z"
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+        cves: []
+  fixed_occurrence:
+    - object:
+        id: 2001
+        occurrence_id: 2001
+        display_address: www.example.com
+        affected_host: www.example.com
+        affected_port: 443
+        cvss_score: 5.3
+        title: TLS certificate expires soon
+        description: The certificate will soon be out of date
+        remediation: Renew the certificate
+        due_date: null
+        exploit_likelihood: unlikely
+        extra_info: null
+        first_seen_at: "2026-01-02T03:10:00Z"
+        host_state: up
+        remediated_at: "2026-01-10T03:10:00.654321Z"
+        severity: medium
+        tags: []
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+    - object:
+        id: 2002
+        occurrence_id: 2002
+        display_address: app.example.com
+        affected_host: app.example.com
+        affected_port: 443
+        cvss_score: 5.3
+        title: Directory listing is on
+        description: The certificate will soon be out of date
+        remediation: Renew the certificate
+        due_date: null
+        exploit_likelihood: unlikely
+        extra_info: null
+        first_seen_at: "2026-01-02T03:10:00Z"
+        host_state: up
+        remediated_at: "2026-01-10T03:10:00.654321Z"
+        severity: medium
+        tags: []
+        target_last_scanned_at: "2026-01-14T03:00:00Z"
+    - repeat: 2
+      object:
+        id: { $id: "fixed-row-{{n}}" }
+        occurrence_id: { $id: "fixed-{{n}}" }
+        display_address: old-1.example.com
+        affected_host: old-1.example.com
+        affected_port: 443
+        cvss_score: 5.3
+        title: "Old library {{n}}"
+        description: A library with a known weakness
+        remediation: Update the library
+        due_date: null
+        exploit_likelihood: unlikely
+        extra_info: null
+        first_seen_at: "2026-01-02T03:10:00Z"
+        host_state: up
+        remediated_at: "2026-01-10T03:10:00.654321Z"
+        severity: medium
+        tags: []
+        target_last_scanned_at: "2026-01-14T03:00:00Z"

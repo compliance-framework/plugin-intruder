@@ -1,0 +1,938 @@
+{
+  "components": {
+    "parameters": {
+      "limit": {
+        "description": "How many results a page has. The guide asks for 100 or less",
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "default": 25,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "offset": {
+        "description": "How many results come before the page",
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        }
+      }
+    },
+    "schemas": {
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "type": "object"
+      },
+      "ExploitLikelihood": {
+        "enum": [
+          "known",
+          "very_likely",
+          "likely",
+          "unlikely",
+          "rare",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "FixedOccurrence": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_host": {
+            "type": "string"
+          },
+          "affected_port": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cvss_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "display_address": {
+            "type": "string"
+          },
+          "due_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exploit_likelihood": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExploitLikelihood"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extra_info": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "first_seen_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host_state": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "occurrence_id": {
+            "type": "integer"
+          },
+          "remediated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "severity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target_last_scanned_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "occurrence_id",
+          "display_address",
+          "affected_host",
+          "affected_port",
+          "cvss_score",
+          "title",
+          "description",
+          "remediation",
+          "due_date",
+          "exploit_likelihood",
+          "extra_info",
+          "first_seen_at",
+          "host_state",
+          "remediated_at",
+          "severity",
+          "tags",
+          "target_last_scanned_at"
+        ],
+        "type": "object"
+      },
+      "FixedOccurrencePage": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/FixedOccurrence"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "results"
+        ],
+        "type": "object"
+      },
+      "Issue": {
+        "additionalProperties": false,
+        "properties": {
+          "cvss_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "exploit_likelihood": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExploitLikelihood"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_seen_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "integer"
+          },
+          "occurrences": {
+            "format": "uri",
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "vulnerability_category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "description",
+          "remediation",
+          "occurrences",
+          "exploit_likelihood",
+          "cvss_score",
+          "first_seen_at",
+          "vulnerability_category"
+        ],
+        "type": "object"
+      },
+      "IssuePage": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "results"
+        ],
+        "type": "object"
+      },
+      "Occurrence": {
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "type": "string"
+          },
+          "cves": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cvss_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "display_address": {
+            "type": "string"
+          },
+          "exploit_likelihood": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExploitLikelihood"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extra_info": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "first_seen_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "occurrence_id": {
+            "type": "integer"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "snooze_details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snooze_reason": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SnoozeReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snooze_until": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snoozed": {
+            "type": "boolean"
+          },
+          "target": {
+            "type": "string"
+          },
+          "target_last_scanned_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "occurrence_id",
+          "target",
+          "display_address",
+          "port",
+          "protocol",
+          "extra_info",
+          "age",
+          "snoozed",
+          "snooze_reason",
+          "snooze_until",
+          "snooze_details",
+          "exploit_likelihood",
+          "cvss_score",
+          "first_seen_at",
+          "target_last_scanned_at",
+          "cves"
+        ],
+        "type": "object"
+      },
+      "OccurrencePage": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Occurrence"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "results"
+        ],
+        "type": "object"
+      },
+      "SnoozeReason": {
+        "enum": [
+          "ACCEPT_RISK",
+          "FALSE_POSITIVE",
+          "MITIGATING_CONTROLS"
+        ],
+        "type": "string"
+      },
+      "Target": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "display_address": {
+            "type": "string"
+          },
+          "has_api_schemas": {
+            "type": "boolean"
+          },
+          "has_authentications": {
+            "type": "boolean"
+          },
+          "hostnames": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "ip_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_scanned": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license_type": {
+            "oneOf": [
+              {
+                "enum": [
+                  "infrastructure",
+                  "application"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tags": {
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": "array"
+          },
+          "target_status": {
+            "$ref": "#/components/schemas/TargetStatus"
+          },
+          "target_type": {
+            "$ref": "#/components/schemas/TargetType"
+          },
+          "waf_interference": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "waf_provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "address",
+          "display_address",
+          "ip_address",
+          "hostnames",
+          "has_api_schemas",
+          "has_authentications",
+          "last_scanned",
+          "license_type",
+          "waf_provider",
+          "waf_interference",
+          "tags",
+          "target_status",
+          "target_type"
+        ],
+        "type": "object"
+      },
+      "TargetPage": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Target"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "results"
+        ],
+        "type": "object"
+      },
+      "TargetStatus": {
+        "enum": [
+          "live",
+          "license_exceeded",
+          "unscanned",
+          "unresponsive",
+          "agent_uninstalled"
+        ],
+        "type": "string"
+      },
+      "TargetType": {
+        "enum": [
+          "external",
+          "internal",
+          "cloud",
+          "container_image"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "token": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Written for this plugin from the reference at https://developers.intruder.io/reference and the guides beside it, as they were on 2026-12-31. It is not a publication of Intruder. It has the four lists that the plugin reads, only those of their filters that the plugin could need, and not the status 400, whose errors have a form of their own.",
+    "title": "Intruder API, the part that plugin-intruder reads",
+    "version": "v1"
+  },
+  "openapi": "3.1.1",
+  "paths": {
+    "/v1/issues/": {
+      "get": {
+        "operationId": "issues_list",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "description": "true: issues with a snoozed occurrence. false: issues with one that is not snoozed",
+            "in": "query",
+            "name": "snoozed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Addresses of targets, joined by commas",
+            "explode": false,
+            "in": "query",
+            "name": "target_addresses",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuePage"
+                }
+              }
+            },
+            "description": "A page of the list"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The token is missing, wrong, expired or revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The plan or the role of the user does not allow it"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Too many requests"
+          }
+        },
+        "summary": "List the current issues"
+      }
+    },
+    "/v1/issues/{issue_id}/occurrences/": {
+      "get": {
+        "operationId": "issues_occurrences_list",
+        "parameters": [
+          {
+            "description": "The issue",
+            "in": "path",
+            "name": "issue_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "description": "Only those that are snoozed, or only the others",
+            "in": "query",
+            "name": "snoozed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Addresses of targets, joined by commas",
+            "explode": false,
+            "in": "query",
+            "name": "target_addresses",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OccurrencePage"
+                }
+              }
+            },
+            "description": "A page of the list"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The token is missing, wrong, expired or revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The plan or the role of the user does not allow it"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "It does not exist"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Too many requests"
+          }
+        },
+        "summary": "List where an issue occurs"
+      }
+    },
+    "/v1/occurrences/fixed/": {
+      "get": {
+        "operationId": "occurrences_fixed_list",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "description": "Addresses of targets, joined by commas",
+            "explode": false,
+            "in": "query",
+            "name": "target_addresses",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixedOccurrencePage"
+                }
+              }
+            },
+            "description": "A page of the list"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The token is missing, wrong, expired or revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The plan or the role of the user does not allow it"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Too many requests"
+          }
+        },
+        "summary": "List the occurrences that are fixed"
+      }
+    },
+    "/v1/targets/": {
+      "get": {
+        "operationId": "targets_list",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "description": "One status",
+            "in": "query",
+            "name": "target_status",
+            "schema": {
+              "$ref": "#/components/schemas/TargetStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetPage"
+                }
+              }
+            },
+            "description": "A page of the list"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The token is missing, wrong, expired or revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "The plan or the role of the user does not allow it"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "description": "Too many requests"
+          }
+        },
+        "summary": "List the targets"
+      }
+    }
+  },
+  "security": [
+    {
+      "token": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.intruder.io"
+    }
+  ]
+}

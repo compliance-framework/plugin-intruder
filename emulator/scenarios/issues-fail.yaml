@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: issues-fail, description: "The issues of one target cannot be read" }
+extends: baseline
+faults:
+  - { kind: status, op: issues_list, status: 403, where: { target_addresses: app.example.com } }

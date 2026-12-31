@@ -1,0 +1,29 @@
+# Written by harness spec pin. Do not edit.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: SpecLock
+specs:
+  - id: rest
+    format: openapi
+    version: "2026-12-31"
+    source:
+      file: plugins/plugin-intruder/contract/intruder.json
+      revision: ""
+      sha256: dae635442b1d262fc2a0e216c65579a1bc4edddd9cdc2c4d2249ddcc2aac5d85
+      bytes: 22750
+    licence:
+      spdx: AGPL-3.0-only
+      source: https://github.com/compliance-framework/plugin-intruder
+      attribution: 'A part of plugins/plugin-intruder/contract/intruder.json, version 2026-12-31, under AGPL-3.0-only, whose text is in spec/rest.licence.txt. It was changed: only what the emulator needs was taken.'
+      text:
+        file: plugins/plugin-intruder/contract/LICENSE.txt
+        path: spec/rest.licence.txt
+        sha256: 5c62d7799cf61ac53b5c70b500953c5dbe80dc8e99261c16935c97bc603fa7e1
+    vendored: true
+    subset:
+      path: spec/rest.json
+      sha256: 221e3d3bb3f8cf2d755cc51a39fb843f04ddc82456d4ac6dd5a494378e3cfc51
+    index:
+      path: spec/rest.index.json
+      sha256: 9d50f040ff4aedbc498d25789cdf633d2e329b3d4cc3d00d0553659b81367b63
+    transforms: []
+    uncheckedPatterns: []

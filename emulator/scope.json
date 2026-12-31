@@ -1,0 +1,67 @@
+{
+  "apiVersion": "harness.ccf.dev/v1alpha1",
+  "kind": "EmulatorScope",
+  "plugin": "plugin-intruder",
+  "manifest": {
+    "commit": "0000000000000000000000000000000000000000",
+    "sha256": "a9daef068071e6beb6d94f2bdd4cc186545ea0440d5cc037364b2536c33f665c"
+  },
+  "operations": [
+    {
+      "id": "targets_list",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://developers.intruder.io/reference/targets_list-1",
+      "pagination": "cursor-param",
+      "errors": [
+        401,
+        403,
+        429
+      ]
+    },
+    {
+      "id": "issues_list",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://developers.intruder.io/reference/issues_list-1",
+      "pagination": "cursor-param",
+      "errors": [
+        401,
+        403,
+        429
+      ]
+    },
+    {
+      "id": "issues_occurrences_list",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://developers.intruder.io/reference/issues_occurrences_list-1",
+      "pagination": "cursor-param",
+      "errors": [
+        401,
+        403,
+        404,
+        429
+      ]
+    },
+    {
+      "id": "occurrences_fixed_list",
+      "spec": "rest",
+      "use": "read",
+      "docs": "https://developers.intruder.io/reference/occurrences_fixed_list",
+      "pagination": "cursor-param",
+      "errors": [
+        401,
+        403,
+        429
+      ]
+    }
+  ],
+  "requests": {},
+  "auth": [
+    "bearer"
+  ],
+  "faults": [
+    "server-error"
+  ]
+}

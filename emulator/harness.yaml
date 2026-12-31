@@ -1,0 +1,37 @@
+# What the vendor documents and its specifications leave out. harness init emulator proposed this from the
+# plan and the specification: check every line against the vendor's documentation.
+apiVersion: harness.ccf.dev/v1alpha1
+kind: HarnessConfig
+
+# Which specification answers for which address.
+routes:
+  - { spec: "rest", hosts: ["api.intruder.io"], prefix: "/" }
+
+# The form of an error: a schema of the specification, and a body for it. Its texts can hold {{.Message}}, {{.DocsURL}}
+# and {{.Status}}, in lists and objects too.
+errorEnvelope:
+  schema: "#/components/schemas/ErrorDetail"
+  template: {"detail":"{{.Message}}"}
+
+# Headers that every answer has, and query parameters that only the prose documents: { op: ..., name: ... }.
+requiredResponseHeaders: []
+undeclaredParams: []
+
+# What the emulator stores: a name, the schema of its objects, and the fields that tell two apart, such as
+# { name: organization, schema: "#/components/schemas/organization-full", key: [login] }
+# parent: organization says that an object belongs to one, and its key is then ORGANIZATION-KEY/ITS-OWN, in cases.yaml too.
+# own: [plan] lists fields that the schema does not have and a handler needs: no answer may hold them.
+resources:
+  - { name: target, schema: "#/components/schemas/Target", key: [address] }
+  - { name: issue, schema: "#/components/schemas/Issue", key: [title] }
+  - { name: occurrence, schema: "#/components/schemas/Occurrence", key: [occurrence_id], parent: issue }
+  - { name: fixed_occurrence, schema: "#/components/schemas/FixedOccurrence", key: [occurrence_id] }
+
+# What leads to the next page of a list, by operation, where the name of its parameter does not tell what it holds:
+# page (the number of the page), offset (how many items come before it), cursor (a text that the page before gave) or
+# lastId (the id of the last item before it), and size, such as { orgs/list: { lastId: since, size: per_page } }
+pages:
+  targets_list: { offset: offset, size: limit, next: /next }
+  issues_list: { offset: offset, size: limit, next: /next }
+  issues_occurrences_list: { offset: offset, size: limit, next: /next }
+  occurrences_fixed_list: { offset: offset, size: limit, next: /next }

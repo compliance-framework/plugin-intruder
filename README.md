@@ -15,8 +15,22 @@ plugins:
   intruder:
     config:
       token: "xxxxxxx-yyyyyyy-zzzzzz"
-      baseUrl: "http://api.com:1234" (optional)
+      base_url: "https://api.intruder.io" # optional, this is the default
 ```
+
+`token` is the access token alone. The plugin sends it as `Authorization: Bearer <token>`, as Intruder documents. A
+configuration that already has `Bearer ` before the token works too, and so does `baseUrl`, the older name of `base_url`.
+
+## What cannot be read
+
+When Intruder refuses to answer for a target, the plugin leaves that target out and goes on with the others. When it
+refuses the occurrences of one issue, only that issue is left out, because nobody can say whether it is outstanding. The
+run then ends with an error that names what is missing, and the agent reports it.
+
+## Emulator and tests
+
+`emulator/` answers the part of the Intruder API that the plugin reads, from made-up data. `make integration-test` runs
+the plugin against it, without an account or a real token. See [emulator/README.md](emulator/README.md).
 
 ## Subjects
 

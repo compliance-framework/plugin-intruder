@@ -1,0 +1,6 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata: { name: fixed-fail, description: "What was fixed on one target cannot be read" }
+extends: baseline
+faults:
+  - { kind: status, op: occurrences_fixed_list, status: 403, where: { target_addresses: app.example.com } }
